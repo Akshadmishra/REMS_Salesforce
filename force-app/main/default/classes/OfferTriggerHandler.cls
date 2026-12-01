@@ -1,3 +1,4 @@
+// Offer validation: offers above 110% of asking price are rejected
 public without sharing class OfferTriggerHandler {
 
     public static void beforeInsert(List<Offer__c> newOffers) {
