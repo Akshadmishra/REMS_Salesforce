@@ -1,0 +1,35 @@
+<template>
+    <div class="filters">
+        <lightning-combobox
+            name="territory"
+            label="Territory"
+            value={territory}
+            options={territoryOptions}
+            onchange={handleChange}>
+        </lightning-combobox>
+
+        <lightning-combobox
+            name="propertyType"
+            label="Property type"
+            value={propertyType}
+            options={typeOptions}
+            onchange={handleChange}>
+        </lightning-combobox>
+
+        <lightning-input
+            type="number"
+            name="minPrice"
+            label="Min price"
+            value={minPrice}
+            onchange={handleChange}>
+        </lightning-input>
+
+        <lightning-input
+            type="number"
+            name="maxPrice"
+            label="Max price"
+            value={maxPrice}
+            onchange={handleChange}>
+        </lightning-input>
+    </div>
+</template>

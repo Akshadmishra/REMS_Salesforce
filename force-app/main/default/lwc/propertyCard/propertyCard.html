@@ -1,0 +1,47 @@
+<template>
+    <template lwc:if={property}>
+        <article class="card">
+            <div class="media">
+                <template lwc:if={property.Image_URL__c}>
+                    <img src={property.Image_URL__c} alt={property.Name} />
+                </template>
+                <template lwc:else>
+                    <div class="no-image">No photo yet</div>
+                </template>
+                <span class={statusClass}>{property.Status__c}</span>
+            </div>
+
+            <div class="body">
+                <h3 class="title"><a href="#" onclick={handleView}>{property.Name}</a></h3>
+                <p class="price">
+                    <lightning-formatted-number value={property.Price__c} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>
+                </p>
+                <p class="meta">{metaLine}</p>
+                <lightning-button variant="brand" label="Book visit" disabled={isSold} onclick={openModal}></lightning-button>
+            </div>
+        </article>
+
+        <template lwc:if={showModal}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title">Book a visit: {property.Name}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-input name="buyerName" label="Your name" required value={buyerName} onchange={handleInput}></lightning-input>
+                        <lightning-input name="buyerEmail" type="email" label="Email" required value={buyerEmail} onchange={handleInput}></lightning-input>
+                        <lightning-input name="visitDate" type="date" label="Preferred date" required value={visitDate} onchange={handleInput}></lightning-input>
+                        <template lwc:if={errorMessage}>
+                            <p class="slds-text-color_error slds-m-top_small">{errorMessage}</p>
+                        </template>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={closeModal} disabled={isSaving}></lightning-button>
+                        <lightning-button class="slds-m-left_x-small" variant="brand" label="Request visit" onclick={handleSubmit} disabled={isSaving}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </template>
+</template>

@@ -1,0 +1,13 @@
+<template>
+    <c-property-search-filter onfilterchanged={handleFilterChanged}></c-property-search-filter>
+
+    <template lwc:if={properties.data}>
+        <template for:each={properties.data} for:item="prop">
+            <c-property-card key={prop.Id} property={prop}></c-property-card>
+        </template>
+    </template>
+
+    <template lwc:if={properties.error}>
+        <p>Could not load properties.</p>
+    </template>
+</template>

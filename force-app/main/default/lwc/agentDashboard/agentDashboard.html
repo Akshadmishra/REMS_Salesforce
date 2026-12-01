@@ -1,0 +1,64 @@
+<template>
+    <lightning-card title="My Dashboard" icon-name="standard:dashboard">
+        <template lwc:if={hasData}>
+            <div class="slds-p-horizontal_medium">
+                <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1_of_2 slds-large-size_1_of_4">
+                        <p class="slds-text-title">Deals closed</p>
+                        <p class="slds-text-heading_large">{data.dealCount}</p>
+                    </div>
+                    <div class="slds-col slds-size_1_of_2 slds-large-size_1_of_4">
+                        <p class="slds-text-title">Revenue</p>
+                        <p class="slds-text-heading_large">
+                            <lightning-formatted-number value={data.totalRevenue} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>
+                        </p>
+                    </div>
+                    <div class="slds-col slds-size_1_of_2 slds-large-size_1_of_4">
+                        <p class="slds-text-title">Commission</p>
+                        <p class="slds-text-heading_large">
+                            <lightning-formatted-number value={data.totalCommission} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>
+                        </p>
+                    </div>
+                    <div class="slds-col slds-size_1_of_2 slds-large-size_1_of_4">
+                        <p class="slds-text-title">Site visits</p>
+                        <p class="slds-text-heading_large">{data.visitCount}</p>
+                    </div>
+                </div>
+
+                <h3 class="slds-text-heading_small slds-m-bottom_x-small">Visits by outcome</h3>
+                <template lwc:if={hasOutcomes}>
+                    <ul class="slds-m-bottom_medium">
+                        <template for:each={outcomes} for:item="o">
+                            <li key={o.key}>{o.label}: {o.count}</li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p class="slds-m-bottom_medium">No visits recorded yet.</p>
+                </template>
+
+                <h3 class="slds-text-heading_small slds-m-bottom_x-small">Recent deals</h3>
+                <template lwc:if={hasDeals}>
+                    <ul>
+                        <template for:each={deals} for:item="deal">
+                            <li key={deal.id} class="slds-m-bottom_x-small">
+                                <strong>{deal.name}</strong>, {deal.propertyName}
+                                <br />
+                                <lightning-formatted-number value={deal.salePrice} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>
+                                (commission
+                                <lightning-formatted-number value={deal.commission} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>)
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template lwc:else>
+                    <p>No deals yet.</p>
+                </template>
+            </div>
+        </template>
+
+        <template lwc:if={summary.error}>
+            <p class="slds-p-horizontal_medium slds-text-color_error">Could not load your dashboard.</p>
+        </template>
+    </lightning-card>
+</template>

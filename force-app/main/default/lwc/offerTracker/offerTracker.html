@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Offers" icon-name="standard:opportunity">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={hasOffers}>
+                <template for:each={offers} for:item="offer">
+                    <div key={offer.id} class="slds-grid slds-grid_vertical-align-center slds-p-vertical_small slds-border_bottom">
+                        <div class="slds-col slds-size_4-of-12">
+                            <p><strong>{offer.buyerName}</strong></p>
+                            <p class="slds-text-body_small">{offer.name}</p>
+                        </div>
+                        <div class="slds-col slds-size_3-of-12">
+                            <lightning-formatted-number value={offer.amount} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>
+                            <p class="slds-text-body_small">
+                                Expires <lightning-formatted-date-time value={offer.expiryDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+                            </p>
+                        </div>
+                        <div class="slds-col slds-size_2-of-12">
+                            <lightning-badge label={offer.status}></lightning-badge>
+                        </div>
+                        <div class="slds-col slds-size_3-of-12 slds-text-align_right">
+                            <template lwc:if={offer.isSubmitted}>
+                                <lightning-button variant="success" label="Accept" data-id={offer.id} onclick={handleAccept} disabled={isSaving}></lightning-button>
+                                <lightning-button class="slds-m-left_x-small" variant="destructive" label="Reject" data-id={offer.id} onclick={handleReject} disabled={isSaving}></lightning-button>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </template>
+            <template lwc:else>
+                <p class="slds-p-vertical_small">No offers on this property yet.</p>
+            </template>
+
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
